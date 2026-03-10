@@ -14,6 +14,7 @@ const (
 	// containers
 	dialogRemoveContainer teadialog.DialogType = iota
 	dialogPruneContainers
+	dialogRenameContainer
 
 	// images
 	dialogRemoveImage
@@ -134,6 +135,18 @@ func getRemoveContainerDialog(storage map[string]string) teadialog.Dialog {
 	}
 
 	return teadialog.InitDialogWithPrompt("Remove Container Options:", prompts, dialogRemoveContainer, storage)
+}
+
+func getRenameContainerDialog(storage map[string]string) teadialog.Dialog {
+	prompts := []teadialog.Prompt{
+		teadialog.MakeTextInputPrompt(
+			"newName",
+			"New name:",
+			teadialog.WithPlaceHolder("my-container"),
+			teadialog.WithTextWidth(30),
+		),
+	}
+	return teadialog.InitDialogWithPrompt("Rename Container:", prompts, dialogRenameContainer, storage)
 }
 
 func getRemoveVolumeDialog(storage map[string]string) teadialog.Dialog {

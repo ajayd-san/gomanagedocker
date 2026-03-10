@@ -130,8 +130,10 @@ func (m *listModel) updateTab(newlist []dockerRes) {
 		case CONTAINERS:
 			newA := a.(containerItem)
 			newB := b.(containerItem)
-
 			if newA.State != newB.State {
+				return false
+			}
+			if !slices.Equal(newA.Names, newB.Names) {
 				return false
 			}
 		case VOLUMES:
