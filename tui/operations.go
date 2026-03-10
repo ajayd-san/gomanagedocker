@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/ajayd-san/gomanagedocker/service"
+	"github.com/ajayd-san/gomanagedocker/service/dockercmd"
 	"github.com/ajayd-san/gomanagedocker/service/podmancmd"
 	"github.com/ajayd-san/gomanagedocker/service/types"
 	"golang.design/x/clipboard"
@@ -230,6 +231,24 @@ func containerDelete(
 		}
 
 		msg := fmt.Sprintf("Deleted %s", containerId[:8])
+		notificationChan <- NewNotification(activeTab, listStatusMessageStyle.Render(msg))
+		return nil
+	}
+}
+
+func renameContainer(
+	client *dockercmd.DockerClient,
+	id string,
+	newName string,
+	activeTab tabId,
+	notificationChan chan notificationMetadata,
+) Operation {
+	return func() error {
+		err := client.RenameContainer(id, newName)
+		if err != nil {
+			return err
+		}
+		msg := fmt.Sprintf("Renamed %s to %s", id[:8], newName)
 		notificationChan <- NewNotification(activeTab, listStatusMessageStyle.Render(msg))
 		return nil
 	}

@@ -162,6 +162,10 @@ func NewKeyMap(session it.ServiceType) KeyMap {
 			key.WithKeys("L"),
 			key.WithHelp("L", "Show Logs"),
 		),
+		Rename: key.NewBinding(
+			key.WithKeys("R"),
+			key.WithHelp("R", "rename"),
+		),
 	}
 
 	ContainerKeymapBulk := contKeymapBulk{
@@ -387,6 +391,7 @@ type contKeymap struct {
 	Prune           key.Binding
 	CopyId          key.Binding
 	ShowLogs        key.Binding
+	Rename          key.Binding
 }
 
 func (m contKeymap) FullHelp() [][]key.Binding {
@@ -401,6 +406,7 @@ func (m contKeymap) FullHelp() [][]key.Binding {
 		m.Exec,
 		m.CopyId,
 		m.ShowLogs,
+		m.Rename,
 	}
 
 	return packKeybindings(bindings, KeymapAvailableWidth)
@@ -418,6 +424,7 @@ func (m contKeymap) ShortHelp() []key.Binding {
 		m.Exec,
 		m.CopyId,
 		m.ShowLogs,
+		m.Rename,
 	}
 }
 

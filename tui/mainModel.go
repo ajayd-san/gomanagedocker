@@ -545,6 +545,17 @@ notificationLoop:
 							}))
 						}
 					}
+
+				case key.Matches(assertedMsg, m.keymap.container.Rename):
+					curItem := m.getSelectedItem()
+					if curItem != nil && !m.isCurrentTabInBulkMode() {
+						if _, ok := m.dockerClient.(*dockercmd.DockerClient); ok {
+							containerInfo := curItem.(dockerRes)
+							m.activeDialog = getRenameContainerDialog(map[string]string{"ID": containerInfo.GetId()})
+							m.showDialog = true
+							cmds = append(cmds, m.activeDialog.Init())
+						}
+					}
 				}
 
 			} else if m.activeTab == VOLUMES {
@@ -748,6 +759,17 @@ notificationLoop:
 				}
 
 				go m.runBackground(op)
+			}
+
+		case dialogRenameContainer:
+			userChoices := dialogRes.UserChoices
+			containerId := dialogRes.UserStorage["ID"]
+			newName := userChoices["newName"].(string)
+			if containerId != "" && newName != "" {
+				if dockerClient, ok := m.dockerClient.(*dockercmd.DockerClient); ok {
+					op := renameContainer(dockerClient, containerId, newName, m.activeTab, m.notificationChan)
+					go m.runBackground(op)
+				}
 			}
 
 		case dialogRunImage:
